@@ -1291,7 +1291,7 @@
 
   /* ---------- premium / paywall ---------- */
   window.Premium = (function(){
-    var active=false, listeners=[], ENT="premium", selectedPlan="monthly";
+    var active=true, listeners=[], ENT="premium", selectedPlan="monthly";
     var RC_KEY_IOS="appl_XXXXXXXXXXXX", RC_KEY_ANDROID="goog_XXXXXXXXXXXX"; // <-- your RevenueCat public keys
     function rc(){ return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Purchases) || null; }
     function notify(){ listeners.forEach(function(f){ try{f(active);}catch(e){} }); }
@@ -1311,7 +1311,7 @@
     function restore(){ var P=rc(); if(!P) return; P.restorePurchases().then(function(i){ setActive(entActive(i)); if(active) closePaywall(); }).catch(function(){}); }
     function openPaywall(){ var m=document.getElementById("paywall"); if(m) m.hidden=false; }
     function closePaywall(){ var m=document.getElementById("paywall"); if(m) m.hidden=true; }
-    document.body.setAttribute("data-premium","false");
+    document.body.setAttribute("data-premium","true");
     try{ if(/[?&]premium=1(\b|&|$)/.test(location.search)) setActive(true); }catch(e){}
     initNative();
     return { isActive:function(){return active;}, onChange:function(f){listeners.push(f);}, purchase:purchase, restore:restore, refresh:refresh, openPaywall:openPaywall, closePaywall:closePaywall, setActive:setActive, selectPlan:function(p){selectedPlan=p;}, getPlan:function(){return selectedPlan;} };
